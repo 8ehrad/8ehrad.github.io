@@ -14,7 +14,7 @@ export const items: Array<Project> = [
     `,
 		shortDescription:
 			'I built and deployed an agentic career system that discovers suitable roles, analyses fit against grounded evidence, monitors pipeline health and presents recommendations through an authenticated dashboard.',
-		links: [{ to: '/career', label: 'Live dashboard' }],
+		links: [{ to: 'https://github.com/8ehrad/career-agent-portfolio', label: 'GitHub' }],
 		logo: Assets.AWS,
 		name: 'Career Agent',
 		period: {

@@ -115,7 +115,7 @@ export const projects: ProjectItem[] = [
 			'A deployed personal career system that discovers UK data and AI roles, verifies eligibility and freshness, runs evidence-grounded fit analysis, and turns the strongest opportunities into an authenticated workflow and scheduled digest.',
 		proof: '97 active employer feeds · Durable async pipelines · Evidence-grounded analysis',
 		stack: ['Python', 'AWS Lambda', 'Bedrock', 'SQS', 'DynamoDB', 'S3', 'Terraform', 'Svelte'],
-		href: '/career',
+		href: 'https://github.com/8ehrad/career-agent-portfolio',
 		featured: true
 	},
 	{
