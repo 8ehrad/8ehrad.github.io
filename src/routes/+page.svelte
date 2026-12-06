@@ -72,10 +72,11 @@
 
 	<div class="project-grid">
 		{#each projects as project, index}
-			<a class:featured={project.featured} class="project-card project-{index + 1}" href={project.href} target="_blank" rel="noreferrer">
+			{@const external = project.href.startsWith('https://')}
+			<a class:featured={project.featured} class="project-card project-{index + 1}" href={project.href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
 				<div class="project-top">
 					<span class="project-number">0{index + 1}</span>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d={external ? 'M7 17 17 7M8 7h9v9' : 'M5 12h14m-5-5 5 5-5 5'} /></svg>
 				</div>
 				<div class="project-art" aria-hidden="true">
 					<div class="art-ring"></div><div class="art-dot"></div><div class="art-line"></div>
@@ -114,6 +115,9 @@
 						<p>{item.summary}</p>
 						<ul>{#each item.highlights as highlight}<li>{highlight}</li>{/each}</ul>
 						<div class="tag-list">{#each item.stack as tag}<span>{tag}</span>{/each}</div>
+						{#if item.project}
+							<a class="text-link" href={item.project.href}>Explore {item.project.name} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg></a>
+						{/if}
 					</div>
 				</article>
 			{/each}

@@ -7,6 +7,7 @@ export type ExperienceItem = {
 	highlights: string[];
 	stack: string[];
 	current?: boolean;
+	project?: { name: string; href: string };
 };
 
 export type ProjectItem = {
@@ -34,13 +35,38 @@ export const profile = {
 };
 
 export const proofPoints = [
-	{ value: '3.5+ yrs', label: 'delivering professional data science and AI systems' },
+	{ value: '4 years', label: 'delivering professional data science and AI systems' },
 	{ value: 'Gold medal', label: 'National Olympiad in Informatics' },
 	{ value: 'Top 2.5%', label: 'MSc Data Science & Statistics at Lancaster University' },
 	{ value: 'AWS + GCP', label: 'production experience across both cloud platforms' }
 ];
 
+export const claimsWorkbench = {
+	slug: 'claims-workbench',
+	name: 'Claims Workbench',
+	eyebrow: 'Agentic AI for travel insurance',
+	description:
+		'A travel claims workbench, demoed to a travel insurer, with durable claim agents, policy-backed decisions and a handler copilot for reviewing simulated payouts.',
+	proof: '7 read-only MCP tools · Resumable human sign-off · Isolated held-out evaluations',
+	stack: ['LangGraph', 'MCP', 'FastAPI', 'React', 'PostgreSQL', 'Supabase', 'AWS Bedrock AgentCore'],
+	href: '/projects/claims-workbench',
+	featured: true
+};
+
 export const experience: ExperienceItem[] = [
+	{
+		role: 'Freelance AI Engineering',
+		company: 'Independent',
+		period: 'Oct 2026 — Present',
+		location: 'Manchester, UK',
+		current: true,
+		summary: 'Demoed Claims Workbench to a travel insurer using synthetic travel claims.',
+		highlights: [
+			'Prepared the independent application for deployment, including AWS runtime configuration, application packaging and end-to-end verification.'
+		],
+		stack: claimsWorkbench.stack,
+		project: { name: claimsWorkbench.name, href: claimsWorkbench.href }
+	},
 	{
 		role: 'Data Scientist',
 		company: 'Bet365',
@@ -108,6 +134,7 @@ export const experience: ExperienceItem[] = [
 ];
 
 export const projects: ProjectItem[] = [
+	claimsWorkbench,
 	{
 		name: 'Career Agent',
 		eyebrow: 'Agentic career intelligence',

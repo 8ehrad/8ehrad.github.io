@@ -1,8 +1,20 @@
 import Assets from './assets';
 import { getSkills } from './skills';
+import { claimsWorkbench } from './portfolio';
 import type { Project } from '../types';
 
 export const items: Array<Project> = [
+	{
+		slug: claimsWorkbench.slug,
+		color: '#7c5cff',
+		description: claimsWorkbench.description,
+		shortDescription: claimsWorkbench.description,
+		logo: Assets.AWS,
+		name: claimsWorkbench.name,
+		period: { from: new Date(2026, 9, 1) },
+		skills: getSkills('python', 'sql', 'aws', 'docker'),
+		type: claimsWorkbench.eyebrow
+	},
 	{
 		slug: 'career-agent',
 		color: '#7c5cff',
